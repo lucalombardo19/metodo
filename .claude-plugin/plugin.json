@@ -1,0 +1,10 @@
+{
+  "name": "metodo",
+  "version": "1.0.0",
+  "description": "A working method for Claude Code: a brief that waits for your yes, a first sample, three steps of checks before \"done\", a security review before every deploy and a gate for autonomous mode.",
+  "author": { "name": "Agentit", "url": "https://agentit.it" },
+  "homepage": "https://github.com/lucalombardo19/metodo",
+  "repository": "https://github.com/lucalombardo19/metodo",
+  "license": "MIT",
+  "keywords": ["workflow", "brief", "review", "hooks", "security", "autonomy"]
+}

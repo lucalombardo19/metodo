@@ -1,0 +1,11 @@
+{
+  "name": "agentit",
+  "owner": { "name": "Agentit", "url": "https://agentit.it" },
+  "plugins": [
+    {
+      "name": "metodo",
+      "source": "./",
+      "description": "A working method for Claude Code: brief, sample, three steps of checks, security review before deploys, autonomy gate."
+    }
+  ]
+}
