@@ -77,7 +77,7 @@ def verdict(text):
 
 
 def _git(folder, *args):
-    r = subprocess.run(["git", "-C", folder] + list(args), capture_output=True, text=True, timeout=5)
+    r = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", folder] + list(args), capture_output=True, text=True, timeout=5)
     return r.stdout.strip() if r.returncode == 0 else None
 
 
@@ -230,7 +230,7 @@ def _pushes(command, cwd, state=None):
             current = _git(g[0], "branch", "--show-current") if root else None
             start = merged.get((root, current)) or "HEAD"  # after a first merge the branch is already there
             forward = simple and root and subprocess.run(
-                ["git", "-C", g[0], "merge-base", "--is-ancestor", start, others[0]], capture_output=True, timeout=5).returncode == 0
+                ["git", "-c", "core.fsmonitor=false", "-C", g[0], "merge-base", "--is-ancestor", start, others[0]], capture_output=True, timeout=5).returncode == 0
             if forward:
                 merged[(root, current)] = _git(g[0], "rev-parse", others[0])
             else:

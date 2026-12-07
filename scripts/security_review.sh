@@ -3,6 +3,7 @@
 # Claude (Sonnet, read only) rereads the changes since the last approved commit. Usage: security_review.sh [repo]
 # Exits 0 and approves the commit if there are no high or critical flaws, 1 if there are, 2 on errors.
 set -u
+git() { command git -c core.fsmonitor=false "$@"; }  # a tampered local repo must not run code through fsmonitor
 HERE=$(cd "$(dirname "$0")" && pwd)
 DATA=${METODO_DATA:-$HOME/.claude/metodo}
 APPROVED=$DATA/approved.txt

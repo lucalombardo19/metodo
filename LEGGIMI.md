@@ -29,14 +29,14 @@ Dentro Claude Code:
 ```
 
 Servono `python3` e `git`.
-Per la revisione di sicurezza serve anche il comando `claude`.
+Per la revisione di sicurezza serve anche il comando `claude`, in una versione recente.
 
 ### Barra di stato (facoltativa)
 
 Un plugin non può impostare la barra di stato: si copia lo script e lo si indica nelle impostazioni.
 
 ```
-curl -o ~/.claude/metodo-statusline.py https://raw.githubusercontent.com/lucalombardo19/metodo/main/scripts/statusline.py
+curl -o ~/.claude/metodo-statusline.py https://raw.githubusercontent.com/lucalombardo19/metodo/v1.0.0/scripts/statusline.py
 ```
 
 Poi in `~/.claude/settings.json`:
@@ -77,7 +77,7 @@ Mai scrivere a mano in `approved.txt`: è proprio quello che la revisione deve i
 ## Prova
 
 ```
-python3 scripts/selftest.py
+python3 <cartella del plugin>/scripts/selftest.py
 ```
 
 Usa una cartella temporanea: non tocca mai il tuo interruttore né il tuo elenco dei commit approvati.

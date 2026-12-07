@@ -28,14 +28,14 @@ Inside Claude Code:
 /plugin install metodo@agentit
 ```
 
-You need `python3` and `git` on your PATH. The security review also needs the `claude` command.
+You need `python3` and `git` on your PATH. The security review also needs a recent `claude` command.
 
 ### Status line (optional)
 
 A plugin cannot set the status line, so copy the script and point your settings at it:
 
 ```
-curl -o ~/.claude/metodo-statusline.py https://raw.githubusercontent.com/lucalombardo19/metodo/main/scripts/statusline.py
+curl -o ~/.claude/metodo-statusline.py https://raw.githubusercontent.com/lucalombardo19/metodo/v1.0.0/scripts/statusline.py
 ```
 
 Then in `~/.claude/settings.json`:
@@ -76,7 +76,7 @@ Never write to `approved.txt` by hand: that is the whole point of the review.
 ## Test
 
 ```
-python3 scripts/selftest.py
+python3 <plugin folder>/scripts/selftest.py
 ```
 
 It uses a temporary folder and never touches your real switch or approved list.

@@ -30,9 +30,9 @@ BANNED = [  # AI-sounding openings and closings, English and Italian
     r"[eè] la nostra missione",
 ]
 BANNED_RE = [re.compile(b, re.IGNORECASE) for b in BANNED]
-INVISIBLE = re.compile("[​-‏‪-‮⁠-⁤﻿­]")
+INVISIBLE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u00ad]")
 COMMA_E = re.compile(r",\s+ed?\s")  # Italian: no comma before "e"
-EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27bf]")
 EXCLAMATION = re.compile(r"(?<![<\[])!(?!\[|--|=)")
 SENTENCE = re.compile(r"[^.!?:\n]+")
 
@@ -45,7 +45,7 @@ def defects(text, path):
         where = "line %d: %s" % (n, line.strip()[:90])
         if INVISIBLE.search(line):
             blocking.append("invisible character, " + where)
-        if "—" in line and not path.endswith("MEMORY.md"):  # the memory index uses it as a separator
+        if "\u2014" in line and not path.endswith("MEMORY.md"):  # the memory index uses it as a separator
             blocking.append("em dash, " + where)
         if any(b.search(line) for b in BANNED_RE):
             blocking.append("AI-sounding phrase, " + where)

@@ -36,9 +36,9 @@ def says(text):
 
 # check.py
 assert writes("/x/page.md", "The site opens in two seconds.") == 0
-assert writes("/x/page.md", "A fast site — and a nice one.") == 2
-assert writes("/x/code.py", "x = 1  # note — long") == 2
-assert writes("/x/memory/MEMORY.md", "- [Title](f.md) — line") == 0
+assert writes("/x/page.md", "A fast site \u2014 and a nice one.") == 2
+assert writes("/x/code.py", "x = 1  # note \u2014 long") == 2
+assert writes("/x/memory/MEMORY.md", "- [Title](f.md) \u2014 line") == 0
 assert writes("/x/pagina.md", "Ti chiamo, e poi vediamo.") == 2
 assert writes("/x/code.py", "for i, e in enumerate(x): pass") == 0
 assert writes("/x/page.md", "Apples, pears, and plums.") == 0  # the Oxford comma is fine in English
@@ -47,11 +47,11 @@ assert writes("/x/page.md", "Don't hesitate to reach out.", "new_string") == 2
 assert writes("/x/page.md", "It's not just a site, it's much more.") == 2
 assert writes("/x/pagina.tsx", "In un mondo sempre più digitale serve un sito.") == 2
 assert writes("/x/pagina.md", "Non è solo un sito, è molto di più.") == 2
-assert writes("/x/page.md", "zero​space") == 2
+assert writes("/x/page.md", "zero\u200bspace") == 2
 assert writes("/x/voice.md", "Banned: \"We're here for you\".") == 0
 assert run("check.py", {}, "--hook")[0] == 0  # empty input: stays out of the way
 # Codex writes with apply_patch: only added lines are checked, file by file
-PATCH = "*** Begin Patch\n*** Update File: /tmp/a.md\n@@\n-old—line\n+clean line\n*** Add File: /tmp/b.md\n+Test — done\n*** End Patch"
+PATCH = "*** Begin Patch\n*** Update File: /tmp/a.md\n@@\n-old\u2014line\n+clean line\n*** Add File: /tmp/b.md\n+Test \u2014 done\n*** End Patch"
 code, out = run("check.py", {"tool_name": "apply_patch", "tool_input": {"command": PATCH}}, "--hook")
 assert code == 2 and "/tmp/b.md" in out and "/tmp/a.md" not in out, out
 assert run("check.py", {"tool_name": "apply_patch", "tool_input": {"command": PATCH.split("*** Add")[0]}}, "--hook")[0] == 0

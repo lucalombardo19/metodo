@@ -11,7 +11,8 @@ description: >-
 # metodo
 
 The user writes freely. Your job is to bring misunderstandings to the surface before the work is spent.
-The scripts named below are in the `scripts/` folder of this plugin, two levels above this file.
+`<plugin>` below is the plugin folder: the base directory of this skill without the final `/skills/metodo`.
+Call the scripts by that absolute path, never from the project folder.
 
 ## 1. Brief, before touching anything
 It triggers if at least one holds: someone outside will see the result, something new gets created (not the
@@ -48,14 +49,14 @@ With no questions end with "Shall I start?". Either way, stop and wait for the y
 
 ## 3. Before saying "done": three steps
 1. **Mechanical, always, zero tokens.** A hook checks every file you write: em dash, AI-sounding openings and
-   closings, invisible characters, the Italian ", e". Before handing over run also `python3 scripts/check.py <file>`:
+   closings, invisible characters, the Italian ", e". Before handing over run also `python3 <plugin>/scripts/check.py <file>`:
    it adds exclamation marks, emoji, long sentences. Broken links, phone width, tests and metadata stay with the
    project's own tools.
 2. **Reread, always.** The "Done well" lines of the brief one by one, with the proof next to each (command output,
    screenshot). A sentence that needs reading twice gets rewritten.
 3. **Reviewer, only if it goes to a client or to production.** One Sonnet subagent, only one, that gets brief and
    result (not the conversation) and looks for what is wrong.
-   Code going to production, or the end of a big session: also `scripts/security_review.sh <repo>` for every repo
+   Code going to production, or the end of a big session: also `<plugin>/scripts/security_review.sh <repo>` for every repo
    touched. A hook refuses a deploy, or a push to main or master, of a commit that has not been reviewed.
 
 In the report say what you checked and what you did not.
@@ -75,7 +76,7 @@ can be undone (local, a separate branch, drafts). Stop before sending, publishin
 When they say "I'm back" hand over the work, the brief and the list of what waits for their yes.
 The switch is automatic: "autonomous mode" (or "in autonomia") in a user message turns it on, a message that
 starts with "I'm back" (or "ci sono") turns it off. While on, a hook refuses deploys, sending mail, deleting and
-changes to main (`scripts/gate.py`). If a command is refused, do not look for another route.
+changes to main (`<plugin>/scripts/gate.py`). If a command is refused, do not look for another route.
 
 ## 5. When the user says it's not right
 Name the step that failed (brief, sample, voice, check). A mechanical mistake a machine can find: propose one more
