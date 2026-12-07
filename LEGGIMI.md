@@ -25,7 +25,7 @@ Dentro Claude Code:
 
 ```
 /plugin marketplace add lucalombardo19/metodo
-/plugin install metodo@agentit
+/plugin install metodo@lucalombardo19
 ```
 
 Servono `python3` e `git`.
@@ -84,4 +84,4 @@ Usa una cartella temporanea: non tocca mai il tuo interruttore né il tuo elenco
 
 ## Licenza
 
-MIT. Fatto da [Agentit](https://agentit.it).
+MIT. Fatto da [lucalombardo19](https://github.com/lucalombardo19).

@@ -25,7 +25,7 @@ Inside Claude Code:
 
 ```
 /plugin marketplace add lucalombardo19/metodo
-/plugin install metodo@agentit
+/plugin install metodo@lucalombardo19
 ```
 
 You need `python3` and `git` on your PATH. The security review also needs a recent `claude` command.
@@ -83,4 +83,4 @@ It uses a temporary folder and never touches your real switch or approved list.
 
 ## License
 
-MIT. Made by [Agentit](https://agentit.it).
+MIT. Made by [lucalombardo19](https://github.com/lucalombardo19).
